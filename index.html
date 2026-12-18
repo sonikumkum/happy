@@ -20,7 +20,7 @@
   </header>
 
   <!-- Audio Player (put your song at public/music/song.mp3) -->
-  <audio id="bgMusic" src="/music/song.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="/music/song.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Left 15% moving photos (continuous scroll up) -->
   <div class="photo-rail left-rail">
@@ -134,7 +134,7 @@
 
   <script type="module" src="/src/main.js"></script>
   <script>
-    // 1. Music Play/Pause & Auto-try
+    // 1. Music Play/Pause & Auto-try (Mobile-friendly)
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
     let isPlaying = false;
@@ -143,9 +143,15 @@
       musicBtn.textContent = isPlaying ? "🔊 Music On" : "🔇 Play Music";
     }
 
-    musicBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (audio.paused) {
-        audio.play().then(() => { isPlaying = true; updateMusicBtn(); }).catch(() => {});
+        audio.play()
+          .then(() => { isPlaying = true; updateMusicBtn(); })
+          .catch((err) => {
+            console.log("Audio error:", err);
+            musicBtn.textContent = "🔇 Tap Again";
+          });
       } else {
         audio.pause();
         isPlaying = false;
@@ -153,7 +159,7 @@
       }
     });
 
-    // Page par pehle click par song auto-start try karega
+    // Page par pehle click/tap par song auto-start try karega
     document.addEventListener("click", () => {
       if (audio.paused && !isPlaying) {
         audio.play().then(() => { isPlaying = true; updateMusicBtn(); }).catch(() => {});

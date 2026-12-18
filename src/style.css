@@ -462,6 +462,7 @@ body.full #viewport {
   margin-top: -1px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
+
 /* 31s ke baad poori screen par firecrackers */
 #bdayParticles.full-fireworks {
   position: fixed;
@@ -470,4 +471,91 @@ body.full #viewport {
   height: 100vh;
   z-index: 25;
   pointer-events: none;
+}
+
+/* ---------- Mobile Responsive Fix ---------- */
+@media (max-width: 768px) {
+  .bday-banner {
+    left: 0 !important;
+    width: 100% !important;
+    height: 68px !important;
+    padding: 0 10px;
+    justify-content: space-between;
+  }
+
+  .bday-text {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .bday-main {
+    font-size: 16px !important;
+    letter-spacing: 0.4px;
+  }
+
+  .bday-sub {
+    font-size: 9.5px !important;
+    letter-spacing: 1px;
+  }
+
+  .music-btn {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+    flex-shrink: 0;
+  }
+
+  .photo-rail {
+    width: 16% !important;
+  }
+
+  .photo-track {
+    gap: 6px;
+    padding: 4px;
+  }
+
+  body.full .viewport,
+  body.full #viewport {
+    left: 16% !important;
+    width: 68% !important;
+    top: 68px !important;
+    height: calc(100dvh - 68px) !important;
+  }
+
+  .end-quote {
+    left: 50% !important;
+    top: 26% !important;
+    transform: translate(-50%, -20px) !important;
+    width: 62% !important;
+    max-width: 240px !important;
+    padding: 12px 14px !important;
+    text-align: center !important;
+  }
+
+  .end-quote.show {
+    transform: translate(-50%, 0) !important;
+  }
+
+  .eq-title {
+    font-size: 18px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .eq-body {
+    font-size: 13px !important;
+  }
+
+  .end-cake {
+    right: auto !important;
+    left: 50% !important;
+    top: 76% !important;
+    transform: translate(-50%, 20px) scale(0.72) !important;
+  }
+
+  .end-cake.show {
+    transform: translate(-50%, -50%) scale(0.72) !important;
+  }
 }
