@@ -3,12 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rose of 117 Languages</title>
+  <title>Happy Birthday Didi · Rose of 117 Languages</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500&family=Noto+Sans+Armenian:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&family=Noto+Sans+Georgian:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Hebrew:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Khmer:wght@400;500&family=Noto+Sans+Lao:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Myanmar:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Sinhala:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Thai:wght@400;500&family=Noto+Sans:wght@400;500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <!-- Top Horizontal Animated Birthday Banner with Petals/Sparkles -->
+  <header class="bday-banner" id="bdayBanner">
+    <canvas id="bdayParticles"></canvas>
+    <div class="bday-text" id="bdayText">
+      <span class="bday-main">Happy Birthday Didi ✨</span>
+      <span class="bday-sub">Happiest Birthday To You 💖</span>
+    </div>
+    <button id="musicBtn" class="music-btn" title="Play / Pause Music">🔇 Play Music</button>
+  </header>
+
+  <!-- Audio Player (put your song at public/music/song.mp3) -->
+  <audio id="bgMusic" src="/music/song.mp3" loop preload="auto"></audio>
+
+  <!-- Left 15% moving photos (continuous scroll up) -->
+  <div class="photo-rail left-rail">
+    <div class="photo-track scroll-up">
+      <img src="/photos/1.jpg" alt="" />
+      <img src="/photos/2.jpg" alt="" />
+      <img src="/photos/3.jpg" alt="" />
+      <img src="/photos/4.jpg" alt="" />
+      <!-- Seamless loop ke liye repeat -->
+      <img src="/photos/1.jpg" alt="" />
+      <img src="/photos/2.jpg" alt="" />
+      <img src="/photos/3.jpg" alt="" />
+      <img src="/photos/4.jpg" alt="" />
+    </div>
+  </div>
+
+  <!-- Right 15% moving photos (continuous scroll down) -->
+  <div class="photo-rail right-rail">
+    <div class="photo-track scroll-down">
+      <img src="/photos/5.jpg" alt="" />
+      <img src="/photos/6.jpg" alt="" />
+      <img src="/photos/7.jpg" alt="" />
+      <img src="/photos/8.jpg" alt="" />
+      <!-- Seamless loop ke liye repeat -->
+      <img src="/photos/5.jpg" alt="" />
+      <img src="/photos/6.jpg" alt="" />
+      <img src="/photos/7.jpg" alt="" />
+      <img src="/photos/8.jpg" alt="" />
+    </div>
+  </div>
+
+  <!-- Ending Left Quote (31s ke baad dikhega) -->
+  <div class="end-quote" id="endQuote">
+    <p class="eq-title">I love you so much, Didi.</p>
+    <p class="eq-body">The world feels lighter when you're with me — blessed to call you mine. 💖</p>
+  </div>
+
+  <!-- Ending Right Animated Birthday Cake with Candles (31s ke baad dikhega) -->
+  <div class="end-cake" id="endCake">
+    <div class="cake-wrap">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="cake-layer top-layer"></div>
+      <div class="cake-layer mid-layer"></div>
+      <div class="cake-layer bot-layer"></div>
+      <div class="cake-plate"></div>
+    </div>
+  </div>
+
   <div id="stage">
     <section class="viewport" id="viewport">
       <canvas id="gl"></canvas>
@@ -47,16 +111,16 @@
         <div class="spot-k">now reading</div>
         <div class="spot-lang" id="spotLang"></div>
         <div class="spot-native" id="spotNative"></div>
-        <div class="spot-mean">= “i love you”</div>
+        <div class="spot-mean">= “Happy birthday DIDI”</div>
       </div>
 
-      <div class="quote" id="quote">Love has no language,<br />yet every language knows how to express it.</div>
+      <div class="quote" id="quote" style="display:none;"></div>
 
       <div class="track"><div class="fill" id="progress"></div></div>
       <div class="timer" id="timer">00:00</div>
     </section>
 
-    <div class="caption">22,186 ways to say <em>“i love you”</em><br /><span>one rose · 117 languages · pure code</span></div>
+    <div class="caption">22,186 ways to say <em>“Happy birthday DIDI”</em><br /><span>one rose · 117 languages · pure code</span></div>
 
     <section class="term">
       <div class="term-head">
@@ -67,6 +131,144 @@
       <div class="log" id="log"></div>
     </section>
   </div>
+
   <script type="module" src="/src/main.js"></script>
+  <script>
+    // 1. Music Play/Pause & Auto-try
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    function updateMusicBtn() {
+      musicBtn.textContent = isPlaying ? "🔊 Music On" : "🔇 Play Music";
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => { isPlaying = true; updateMusicBtn(); }).catch(() => {});
+      } else {
+        audio.pause();
+        isPlaying = false;
+        updateMusicBtn();
+      }
+    });
+
+    // Page par pehle click par song auto-start try karega
+    document.addEventListener("click", () => {
+      if (audio.paused && !isPlaying) {
+        audio.play().then(() => { isPlaying = true; updateMusicBtn(); }).catch(() => {});
+      }
+    }, { once: true });
+
+    // 2. Firecracker / Flower Sparkles (0–31s banner me, 31s ke baad POORI screen me)
+    const pCanvas = document.getElementById("bdayParticles");
+    const pCtx = pCanvas.getContext("2d");
+    const banner = document.getElementById("bdayBanner");
+    let fullFireworks = false;
+
+    function resizePCanvas() {
+      if (fullFireworks) {
+        pCanvas.width = window.innerWidth;
+        pCanvas.height = window.innerHeight;
+      } else {
+        pCanvas.width = banner.clientWidth;
+        pCanvas.height = banner.clientHeight;
+      }
+    }
+    resizePCanvas();
+    window.addEventListener("resize", resizePCanvas);
+
+    const colors = ["#ff4f8b", "#ffd166", "#ff99c8", "#ffffff", "#f72585", "#4cc9f0"];
+    const particles = [];
+
+    function spawnSparkle() {
+      const x = Math.random() * pCanvas.width;
+      const y = fullFireworks
+        ? Math.random() * pCanvas.height * 0.75
+        : Math.random() * pCanvas.height * 0.4;
+      const count = fullFireworks ? 12 + Math.floor(Math.random() * 10) : 4 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = fullFireworks ? 1.2 + Math.random() * 4.2 : 0.6 + Math.random() * 2.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed + (fullFireworks ? 0.2 : 0.5),
+          size: fullFireworks ? 2.5 + Math.random() * 4 : 2 + Math.random() * 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1,
+          decay: fullFireworks ? 0.008 + Math.random() * 0.01 : 0.012 + Math.random() * 0.015,
+          isPetal: Math.random() > 0.45
+        });
+      }
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      if (Math.random() < (fullFireworks ? 0.35 : 0.25)) spawnSparkle();
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        pCtx.save();
+        pCtx.globalAlpha = p.life;
+        pCtx.fillStyle = p.color;
+        pCtx.translate(p.x, p.y);
+        if (p.isPetal) {
+          pCtx.rotate(p.x * 0.05);
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, p.size * 1.4, p.size * 0.7, 0, 0, Math.PI * 2);
+          pCtx.fill();
+        } else {
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 0.8, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        pCtx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 3. Ending Quote (Left) & Cake (Right) & Full Fireworks — 31s ke baad
+    let endTimer = null;
+    function scheduleEnding() {
+      clearTimeout(endTimer);
+      const eq = document.getElementById("endQuote");
+      const ec = document.getElementById("endCake");
+      if (!eq || !ec) return;
+      eq.classList.remove("show");
+      ec.classList.remove("show");
+      fullFireworks = false;
+      pCanvas.classList.remove("full-fireworks");
+      resizePCanvas();
+      endTimer = setTimeout(() => {
+        eq.classList.add("show");
+        ec.classList.add("show");
+        fullFireworks = true;
+        pCanvas.classList.add("full-fireworks");
+        resizePCanvas();
+      }, 31000); // 31 seconds
+    }
+    scheduleEnding();
+
+    // Replay button dabane par song + ending timer reset
+    const replayBtn = document.getElementById("replay");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        audio.currentTime = 0;
+        scheduleEnding();
+      });
+    }
+  </script>
 </body>
 </html>

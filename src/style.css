@@ -149,3 +149,325 @@ body:not(.full) .explore { top: 66px; }
 body.full .chips { left: 26px; right: auto; top: 26px; }
 body.exploring .chips { display: none; }
 @media (max-width: 760px) { body.full .explore { top: 70px; } }
+
+/* ---------- Top Horizontal Animated Birthday Banner ---------- */
+.bday-banner {
+  position: fixed;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 76px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(15, 3, 10, 0.92) 0%, rgba(15, 3, 10, 0.45) 85%, transparent 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#bdayParticles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bday-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.bday-main {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 0 12px #ff4f8b, 0 0 24px #ff2a75;
+  animation: popReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards, gentleGlow 2.4s ease-in-out infinite alternate;
+}
+
+.bday-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #ffd1e3;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: popRevealSub 1.4s 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popReveal {
+  0%   { opacity: 0; transform: scale(0.55) translateY(-10px); filter: blur(6px); }
+  60%  { opacity: 1; transform: scale(1.08) translateY(0); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes popRevealSub {
+  0%   { opacity: 0; transform: scale(0.8) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes gentleGlow {
+  0%   { text-shadow: 0 0 10px #ff4f8b, 0 0 20px #ff2a75; }
+  100% { text-shadow: 0 0 16px #ff85b3, 0 0 34px #ff4f8b, 0 0 48px #ff2a75; }
+}
+
+.music-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: auto;
+  background: rgba(255, 79, 139, 0.22);
+  border: 1px solid rgba(255, 133, 179, 0.6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s;
+}
+
+.music-btn:hover {
+  background: rgba(255, 79, 139, 0.45);
+}
+
+/* ---------- Rose in middle 70%, below top banner ---------- */
+body.full .viewport,
+body.full #viewport {
+  position: fixed !important;
+  left: 15% !important;
+  width: 70% !important;
+  top: 76px !important;
+  height: calc(100vh - 76px) !important;
+  z-index: 2;
+}
+
+/* ---------- Side 15% continuous scrolling photo rails ---------- */
+.photo-rail {
+  position: fixed;
+  top: 0;
+  width: 15%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 5;
+  background: #030305;
+  pointer-events: none;
+}
+
+.left-rail { left: 0; }
+.right-rail { right: 0; }
+
+.photo-track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px;
+  will-change: transform;
+}
+
+.photo-track img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  opacity: 1;
+}
+
+/* Vertical infinite scroll animations */
+.scroll-up {
+  animation: moveUp 28s linear infinite;
+}
+
+.scroll-down {
+  animation: moveDown 28s linear infinite;
+}
+
+@keyframes moveUp {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes moveDown {
+  0%   { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Ending Quote (Left of Rose) & Cake (Right of Rose) after 31s ---------- */
+.end-quote,
+.end-cake {
+  position: fixed;
+  top: 52%;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Left side quote */
+.end-quote {
+  left: 17%;
+  max-width: 240px;
+  transform: translate(-30px, -50%);
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(18, 6, 14, 0.72);
+  border: 1px solid rgba(255, 79, 134, 0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 28px rgba(255, 79, 134, 0.25);
+  text-align: left;
+}
+
+.end-quote.show {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.eq-title {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 79, 134, 0.7);
+  margin-bottom: 10px;
+}
+
+.eq-body {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #ffd6e5;
+}
+
+/* Right side animated cake */
+.end-cake {
+  right: 17%;
+  transform: translate(30px, -50%) scale(0.85);
+}
+
+.end-cake.show {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+
+.cake-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 0 24px rgba(255, 110, 160, 0.35));
+}
+
+.candles {
+  display: flex;
+  gap: 18px;
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.candle {
+  position: relative;
+  width: 10px;
+  height: 36px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff 0px,
+    #fff 5px,
+    #ff6b9d 5px,
+    #ff6b9d 10px
+  );
+  box-shadow: 0 0 8px rgba(255, 180, 200, 0.5);
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 12px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff 10%, #ffe066 45%, #ff7b00 85%);
+  box-shadow: 0 0 14px #ffae00, 0 0 28px #ff5e00;
+  animation: flicker 0.6s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+.candle:nth-child(2) .flame { animation-duration: 0.45s; }
+.candle:nth-child(3) .flame { animation-duration: 0.7s; }
+
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scale(1) rotate(-3deg); opacity: 0.95; }
+  100% { transform: translateX(-50%) scale(1.12, 1.2) rotate(3deg); opacity: 1; }
+}
+
+.cake-layer {
+  border-radius: 10px 10px 4px 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cake-layer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: #fff0f5;
+  border-radius: 0 0 12px 12px;
+}
+
+.top-layer {
+  width: 96px;
+  height: 34px;
+  background: linear-gradient(90deg, #ff7aa8, #ff4f86, #ff7aa8);
+}
+
+.mid-layer {
+  width: 132px;
+  height: 40px;
+  background: linear-gradient(90deg, #ff99c2, #ff6b9d, #ff99c2);
+  margin-top: -2px;
+}
+
+.bot-layer {
+  width: 168px;
+  height: 44px;
+  background: linear-gradient(90deg, #ff6b9d, #d93870, #ff6b9d);
+  margin-top: -2px;
+}
+
+.cake-plate {
+  width: 196px;
+  height: 10px;
+  background: linear-gradient(90deg, #b8b0bd, #fff, #b8b0bd);
+  border-radius: 999px;
+  margin-top: -1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+/* 31s ke baad poori screen par firecrackers */
+#bdayParticles.full-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 25;
+  pointer-events: none;
+}
